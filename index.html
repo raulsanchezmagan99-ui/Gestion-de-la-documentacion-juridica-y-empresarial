@@ -2,200 +2,800 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Gestión de la documentación jurídica y empresarial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de la documentación jurídica y empresarial - Test</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 820px; margin: 30px auto; padding: 0 16px; background: #141414; color: #eee; }
-    .barra { background: #222; padding: 14px; border-radius: 8px; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border: 1px solid #333; }
-    .pregunta { background: #1e1e1e; border: 1px solid #333; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    .enunciado { font-weight: bold; margin-bottom: 12px; }
-    .opcion { display: block; margin: 6px 0; padding: 8px 10px; border-radius: 6px; background: #262626; cursor: pointer; }
-    .opcion:hover { background: #303030; }
-    .feedback { margin-top: 10px; padding: 10px; border-radius: 6px; font-size: 0.95em; display: none; }
-    .ok { background: #14331d; border: 1px solid #2b6e3e; color: #9be7b0; display: block; }
-    .ko { background: #3b1717; border: 1px solid #822b2b; color: #f5a3a3; display: block; }
-    button, select { padding: 8px 14px; border-radius: 6px; border: 1px solid #555; background: #2b2b2b; color: #fff; cursor: pointer; }
-    button:hover { background: #3a3a3a; }
-    #resultadoFinal { display: none; background: #1d2939; border: 1px solid #3b5980; padding: 18px; border-radius: 8px; margin-top: 24px; }
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-hover: #1e222b;
+      --border: #2a2f3a;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --accent: #3b82f6;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-border: #22c55e;
+      --bad-bg: rgba(239, 68, 68, 0.14);
+      --bad-border: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px 12px 96px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 4px 0 14px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label.select-label {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .stats {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .stats strong {
+      color: var(--text);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-hover);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .pregunta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .enunciado {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .opcion {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .opcion:last-child {
+      margin-bottom: 0;
+    }
+
+    .opcion input[type="radio"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+
+    .opcion.correcta {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .opcion.incorrecta {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+    }
+
+    #resultadoFinal {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .barra-inferior {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(23, 26, 33, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .barra-inferior .nota-rapida {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .barra-inferior button {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 20px 18px 40px;
+      }
+
+      .row {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      select {
+        width: auto;
+        min-width: 320px;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      .barra-inferior {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Gestión de la documentación jurídica y empresarial</h1>
+  <div class="container">
+    <h1>Gestión de la documentación jurídica y empresarial</h1>
 
-  <div class="barra">
-    <div>
-      <label for="escala">Puntuación: </label>
-      <select id="escala" onchange="recalcularNota()">
-        <option value="1,-0.33" selected>+1,00 acierto / -0,33 fallo (sobre 40)</option>
-        <option value="0.25,-0.08">+0,25 acierto / -0,08 fallo (sobre 10)</option>
-        <option value="1,0">+1,00 acierto / 0 fallo (sobre 40)</option>
-      </select>
+    <div class="panel">
+      <div class="row">
+        <label class="select-label" for="escala">Puntuación:</label>
+        <select id="escala" onchange="actualizarVistaPrevia()">
+          <option value="universae">+0,25 acierto / -0,08 fallo (sobre 10)</option>
+          <option value="escala40_033">+1,00 acierto / -0,33 fallo (sobre 40)</option>
+          <option value="escala40_0">+1,00 acierto / 0 fallo (sobre 40)</option>
+        </select>
+      </div>
+
+      <div class="stats" id="resumen">
+        Respondidas: <strong>0</strong> | Aciertos: <strong>0</strong> | Fallos: <strong>0</strong> | Puntos: <strong>0.00 / 10</strong>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" onclick="calcularNota()">Calcular nota final</button>
+        <button type="button" onclick="repetirTest()">Repetir test</button>
+      </div>
     </div>
-    <div>
-      <span id="marcadorVivo">Respondidas: 0/40</span>
-      <button type="button" onclick="mostrarNotaFinal()">Calcular nota final</button>
-      <button type="button" onclick="reiniciarTest()">Repetir test</button>
-    </div>
+
+    <div id="contenedor-preguntas"></div>
+    <div id="resultadoFinal"></div>
   </div>
 
-  <div id="contenedor"></div>
-  <div id="resultadoFinal"></div>
+  <div class="barra-inferior">
+    <span class="nota-rapida" id="nota-fija">Puntos: 0.00 / 10</span>
+    <button type="button" class="primary" onclick="calcularNota()">Calcular nota</button>
+  </div>
 
   <script>
     const preguntas = [
-      { n: 1, q: "¿Cuál es el papel del empresario en una empresa?", ops: ["A. Suministrar todos los recursos tangibles.", "B. Tomar decisiones benéficas para la sociedad.", "C. Coordinar los recursos disponibles para lograr los objetivos de la empresa.", "D. Realizar la gestión financiera de la empresa."], ok: 2 },
-      { n: 2, q: "¿Cuál es la definición de empresa?", ops: ["A. La misión de esta consiste en las decisiones respecto a los productos que se venden porque el fin primario es maximizar las ventas. Ofrecen a los clientes el producto que pueda cumplir con las necesidades y a un precio acorde a sus expectativas.", "B. Es una unidad económica con una serie de recursos organizados utilizados para conseguir un objetivo, ya sea un bien o un servicio que se pondrá a disposición de los consumidores y que reportará un beneficio económico.", "C. Son las diferentes áreas que unidas conforman un proceso de producción eficaz con el fin de obtener beneficios.", "D. Una empresa es un lugar donde se produces bienes de consumo."], ok: 1 },
-      { n: 3, q: "¿Dónde deben verse reflejadas las operaciones referentes a la actividad del día a día de la empresa cronológicamente?", ops: ["A. Libro de actas", "B. Libro diario", "C. Libro de registro de acciones nominativas", "D. Libro de facturas emitidas."], ok: 1 },
-      { n: 4, q: "¿Por qué las empresas públicas a menudo asumen productos y servicios con altos costos que las empresas privadas no pueden asumir?", ops: ["A. Para maximizar sus beneficios.", "B. Para competir con las empresas privadas.", "C. Por requerimientos legales.", "D. Por el bienestar de la sociedad."], ok: 3 },
-      { n: 5, q: "¿Qué es la jurisprudencia?", ops: ["A. Una norma obligatoria que entra en vigor tras su publicación en el BOE.", "B. Cada uno de los artículos de la Constitución Española.", "C. Normas inferiores a la Ley que emiten las Administraciones públicas.", "D. El conjunto de resoluciones y sentencias que interpone el Tribunal Supremo de manera reiterada ante cuestiones de dudosa resolución."], ok: 3 },
-      { n: 6, q: "Cuál de los siguientes libros no existen en el ámbito comercial:", ops: ["A. Libro de actas.", "B. Libro diario.", "C. Libro de facturas rectificativas.", "D. Libro de acciones nominativas."], ok: 2 },
-      { n: 7, q: "Dentro de las instituciones comunitarias de la Unión Europea se encuentran:", ops: ["A. El Parlamento Europeo, el Consejo Europeo, el tribunal de Justicia de la Unión Europea, la Comisión Europea y el Senado europeo", "B. El Senado Europeo, La Comisión Europea y los Ayuntamientos Europeos.", "C. La Comisión Europea y el Banco Central Europeo, los ayuntamineto europeos y el Consejo de Europa", "D. El Parlamento Europeo, el Consejo Europeo, el tribunal de Justicia de la Unión Europea, la Comisión Europea y el Banco Central Europeo.."], ok: 3 },
-      { n: 8, q: "Dentro de los distintos elementos de los contratos, y para que estos se puedan considerar válidos, nos encontramos con que tiene que cumplir con unos requisitos que son:", ops: ["A. Consentimiento y objeto del contrato", "B. Objeto del contrato y causa de la obligación", "C. Consentimiento, objeto del contrato y forma de contraprestación", "D. Consentimiento, objeto del contrato y causa de la obligación"], ok: 3 },
-      { n: 9, q: "Dependiendo de la posible fiscalización, los actos administrativos se pueden clasificar en:", ops: ["A. Generales y concretos", "B. Impugnables e Inimpugnables", "C. Reglados y Discrecionales", "D. Simples y Complejos"], ok: 1 },
-      { n: 10, q: "El calendario laboral:", ops: ["A. Tan sólo indicará los días festivos.", "B. Lo marcan los representantes sindicales.", "C. Se creará se manera semestral.", "D. Debe publicarse en un lugar visible del centro de trabajo."], ok: 3 },
-      { n: 11, q: "El Código de Civil establece que las fuentes del ordenamiento jurídico, ordenadas según su jerarquía, son:", ops: ["A. La ley, la costumbre, los principios generales del derecho y la Jurisprudencia.", "B. La ley, los principios generales del derecho, la Jurisprudencia y la costumbre.", "C. La ley y la costumbre.", "D. La ley y la Jurisprudencia."], ok: 0 },
-      { n: 12, q: "El contrato de arrendamiento:", ops: ["A. Es el contrato por el que se pacta el uso y disfrute de un bien o servicio por un tiempo determinado y a cambio de una contraprestación económica.", "B. Es un tipo de contrato cuyo objeto serán bienes inmuebles, y consiste en la entrega de un bien para su guarda y custodia en las mejores condiciones de conservación.", "C. Es el acuerdo en el que el proveedor se obliga a cubrir el riesgo que se produzca sobre el objeto asegurado y a indemnizar la cuantía correspondiente a cambio0 de recibir una prima.", "D. Se trata de un contrato financiero por el que se entregan los créditos comerciales que una empresa tiene generados con sus clientes, y los pone en circulación asumiendo los riesgos que ello conlleve."], ok: 0 },
-      { n: 13, q: "El derecho civil se caracteriza por ser:", ops: ["A. Privado y global.", "B. Común y consuetudinario.", "C. General y cambiante.", "D. Privado y común."], ok: 3 },
-      { n: 14, q: "El Gobierno se encuentra compuesto por:", ops: ["A. Presidente, Vicepresidente y directores.", "B. Presidente, Vicepresidente o vicepresidentes (en su caso) y Ministros.", "C. Presidente, Vicepresidente o vicepresidentes en su caso.", "D. Presidente, Vicepresidente o vicepresidentes (en su caso) y secretarios."], ok: 1 },
-      { n: 15, q: "El Modelo 036:", ops: ["A. Los cambios se notificarán de manera general en el plazo de 6 meses", "B. Para cambios no se utiliza este modelo", "C. Es el modelo abreviado, idóneo para los autónomos", "D. Sirve para darse de alta en los regímenes de IVA correspondientes y en el IAE."], ok: 3 },
-      { n: 16, q: "El plazo de conservación y custodia de la documentación es:", ops: ["A. Para los documentos de seguridad Social, Laboral, y Fiscalidad 4 años y para Mercantil 6.", "B. Para los documentos de seguridad Social, Laboral, y Fiscalidad 6 años y para Mercantil 4.", "C. Para los documentos de seguridad Social, y Laboral, 6 años y para Mercantil y Fiscalidad 4.", "D. Para los documentos de seguridad Social, y Laboral, 4 años y para Mercantil y Fiscalidad 6."], ok: 0 },
-      { n: 17, q: "El proveedor y el cliente componen los elementos _________________ de un contrato. Completa la frase.", ops: ["A. Reales", "B. Materiales", "C. Personales", "D. Formales"], ok: 2 },
-      { n: 18, q: "El recurso que podrá interponerse ante el órgano que dictó el acto que se impugna o ante el competente para resolverlo es el:", ops: ["A. Recurso de Alzada", "B. Recurso Potestativo de Reposición.", "C. Recurso Extraordinario de Revisión.", "D. Recurso potestaivo extraordinario"], ok: 0 },
-      { n: 19, q: "El tratamiento de los datos personales de un menor de edad únicamente podrá fundarse en su consentimiento:", ops: ["A. Cuando sea mayor de 12 años.", "B. Cuando sea mayor de 14 años.", "C. Cuando sea mayor de 16 años.", "D. Cuando sea mayor de 17 años."], ok: 1 },
-      { n: 20, q: "Elige la respuesta INCORRECTA:", ops: ["A. Las actas son documentos de constancia que acreditan hechos, circunstancias, juicios o acuerdos.", "B. Los certificados son documentos de constancia que dan fe de un hecho, del contenido de un documento o de las circunstancias que constan en un archivo de registro.", "C. Los certificados producidos por silencio administrativo son documentos que emite un órgano administrativo competente para dictar un acto expreso en un procedimiento administrativo y que acredita la existencia y los efectos de un acto administrativo producido por silencio administrativo.", "D. Las actas con documentos que dan fe de un hecho."], ok: 3 },
-      { n: 21, q: "En el proceso de contratación privada existe un tipo de normativa:", ops: ["A. Civil y mercantil", "B. Civil y jurídica", "C. Administrativa y civil", "D. Mercantil y Admnistrativa"], ok: 0 },
-      { n: 22, q: "La administración local se divide en:", ops: ["A. Municipios y localidades", "B. Comunidades y provincias.", "C. Haciendas Locales y ayuntamientos.", "D. Provincias, municipios y haciendas locales"], ok: 3 },
-      { n: 23, q: "La devolución de aquellas cosas que, en su momento, fueron objeto del contrato, así como sus frutos y el precio más intereses, de manera que sólo se podría llevar a cabo en el caso de quien quiera solicitarla se encuentre en disposición de devolver aquello a lo que se encuentre obligado, es:", ops: ["A. Devolución", "B. Rescisión", "C. Anulación", "D. Retrocesión"], ok: 1 },
-      { n: 24, q: "La Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales no garantiza:", ops: ["A. El derecho a la educación digital", "B. El derecho al posicionamiento web", "C. El derecho a la intimidad frente al uso de dispositivos de videovigilancia y de grabación de sonidos en el lugar de trabajo", "D. El derecho a la desconexión digital en el ámbito laboral"], ok: 1 },
-      { n: 25, q: "La normativa que regula cuestiones como el derecho de la competencia, derecho de la Propiedad intelectual y el derecho bancario y financiero es:", ops: ["A. La Constitución Española", "B. La Normativa Mercantil", "C. La Normativa Civil", "D. El derecho Penal."], ok: 1 },
-      { n: 26, q: "La parte del ordenamiento jurídico que regula las relaciones oficiales del Estado con los ciudadanos se denomina:", ops: ["A. Derecho privado.", "B. Derecho público.", "C. Derecho laboral.", "D. Derecho institucional."], ok: 1 },
-      { n: 27, q: "La realización de emisiones, vertidos, o extracciones que puedan causar daños sustanciales a la calidad del aire, del suelo, de las aguas, animales o plantas,", ops: ["A. Está castigado dentro del código penal con multas de hasta 10.000€", "B. Está castigado dentro del código penal con penas de prisión de seis meses a dos años, multa de diez a catorce meses e inhabilitación especial para profesión u oficio por tiempo de uno a dos años.", "C. No está contemplada dentro del código penal.", "D. Está penado con el cierre del negocio e inhabilitación de la profesión"], ok: 1 },
-      { n: 28, q: "Las alegaciones son documentos de:", ops: ["A. Iniciación", "B. Instrucción", "C. Terminación", "D. Tramitación."], ok: 1 },
-      { n: 29, q: "Las facturas electrónicas:", ops: ["A. Podrán firmarse con cualquier certificado", "B. Pueden firmarse con el sello electrónico avanzado aunque no esté basado en un certificado reconocido.", "C. Pueden firmarse en papel y subir el documento escaneado en pdf.", "D. Deben estar firmadas con firma electrónica avanzada basada en un certificado reconocido."], ok: 3 },
-      { n: 30, q: "Las fases del procedimiento administrativo son:", ops: ["A. Inicio, Ordenación, Instrucción y Finalización.", "B. Inicio, Conciliación, Mediación y Finalización.", "C. Inicio, Instrucción, Conciliación y Finalización.", "D. Inicio, Ordenación, Conciliación y Finalización."], ok: 0 },
-      { n: 31, q: "Las solicitudes, escritos y comunicaciones que los ciudadanos dirijan a los órganos de las Administraciones Públicas podrán presentarse:", ops: ["A. En los registros de los órganos administrativos a que se dirijan.", "B. En registros de cualquier órgano administrativo, que pertenezca a la Administración General del Estado, a la de cualquier Administración de las Comunidades Autónomas, a la de cualquier Administración de las Diputaciones Provinciales, Cabildos y Consejos Insulares, a los Ayuntamientos de los Municipios.", "C. En las oficinas de correos y en las representaciones diplomáticas u oficinas consulares de España en el extranjero.", "D. Todas las respuestas son correctas."], ok: 3 },
-      { n: 32, q: "Los actos administrativos se componen de:", ops: ["A. Sujeto, objeto, voluntad, competencia, forma, mérito y motivo.", "B. Sujeto, objeto, voluntad y contratante.", "C. Mérito, motivo, contratante y forma.", "D. Sujeto, objeto, motivo, contratante y forma"], ok: 0 },
-      { n: 33, q: "No se entiende como propiedad industrial:", ops: ["A. Los diseños industriales", "B. Las marcas y nombres comerciales", "C. Las patentes y modelos de utilidad", "D. Las creaciones del espíritu en las que queda plasmada la personalidad del autor, como novelas, películas, obras de arte, etc."], ok: 3 },
-      { n: 34, q: "Quien tiene responsabilidad y competencia dentro de la esfera específica de su actuación. Es decir, que sería el jefe de cada uno de los distintos departamentos en los que se encuentra dividido el Gobierno de un Estado es:", ops: ["A. Presidente", "B. Vicepresidente o vicepresidentes", "C. Ministros", "D. Secretarios de Estado"], ok: 2 },
-      { n: 35, q: "Se considera que una empresa es pequeña cuando:", ops: ["A. Tiene menos de 25 trabajadores", "B. Tiene menos de 50 trabajadores", "C. Tiene más de 50 trabajadores y menos de 250 trabajadores", "D. Tiene menos de 250 trabajadores"], ok: 1 },
-      { n: 36, q: "Según el tipo de declaración que contienen, los documentos administrativos se clasifican en:", ops: ["A. De decisión, transmisión, constancia o juicio.", "B. De Iniciación, de Instrucción o de Terminación", "C. De vía Interna o Externa", "D. De autenticidad, conservación o integridad."], ok: 0 },
-      { n: 37, q: "Sociedad constituida por personas que se asocian, en régimen de libre adhesión y baja voluntaria, para realizar actividades empresariales, encaminadas a satisfacer sus necesidades y aspiraciones económicas y sociales, con estructura y funcionamiento democrático:", ops: ["A. Sociedad cooperativa.", "B. Sociedad limitada.", "C. Sociedad anónima.", "D. Sociedad civil."], ok: 0 },
-      { n: 38, q: "Toda notificación de acto administrativo deberá ser cursada dentro del plazo de", ops: ["A. Cinco días a partir de la fecha en que el acto haya sido dictado", "B. Diez días a partir de la fecha en que el acto haya sido dictado", "C. Quince días a partir de la fecha en que el acto haya sido dictado", "D. Veinte días a partir de la fecha en que el acto haya sido dictado."], ok: 1 },
-      { n: 39, q: "Una Sociedad Anónima es un tipo de:", ops: ["A. Empresario individual", "B. Sociedad cooperativa", "C. Sociedad mercantil", "D. Comunidad de bienes"], ok: 2 },
-      { n: 40, q: "Una Sociedad cooperativa:", ops: ["A. Tiene un capital mínimo de 1€ dividido en participaciones", "B. Debe tener como mínimo 1 socio", "C. Tiene un número mínimo de socios de 3 (primer grado) o 2 (segundo grado)", "D. Tiene un capital mínimo de 60.000€ dividido en acciones."], ok: 2 }
+      {
+        texto: "Pregunta 1: ¿Cuál es el papel del empresario en una empresa?",
+        opciones: [
+          "A. Suministrar todos los recursos tangibles.",
+          "B. Tomar decisiones benéficas para la sociedad.",
+          "C. Coordinar los recursos disponibles para lograr los objetivos de la empresa.",
+          "D. Realizar la gestión financiera de la empresa."
+        ],
+        correcta: 2
+      },
+      {
+        texto: "Pregunta 2: ¿Cuál es la definición de empresa?",
+        opciones: [
+          "A. La misión de esta consiste en las decisiones respecto a los productos que se venden porque el fin primario es maximizar las ventas. Ofrecen a los clientes el producto que pueda cumplir con las necesidades y a un precio acorde a sus expectativas.",
+          "B. Es una unidad económica con una serie de recursos organizados utilizados para conseguir un objetivo, ya sea un bien o un servicio que se pondrá a disposición de los consumidores y que reportará un beneficio económico.",
+          "C. Son las diferentes áreas que unidas conforman un proceso de producción eficaz con el fin de obtener beneficios.",
+          "D. Una empresa es un lugar donde se produces bienes de consumo."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 3: ¿Dónde deben verse reflejadas las operaciones referentes a la actividad del día a día de la empresa cronológicamente?",
+        opciones: [
+          "A. Libro de actas",
+          "B. Libro diario",
+          "C. Libro de registro de acciones nominativas",
+          "D. Libro de facturas emitidas."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 4: ¿Por qué las empresas públicas a menudo asumen productos y servicios con altos costos que las empresas privadas no pueden asumir?",
+        opciones: [
+          "A. Para maximizar sus beneficios.",
+          "B. Para competir con las empresas privadas.",
+          "C. Por requerimientos legales.",
+          "D. Por el bienestar de la sociedad."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 5: ¿Qué es la jurisprudencia?",
+        opciones: [
+          "A. Una norma obligatoria que entra en vigor tras su publicación en el BOE.",
+          "B. Cada uno de los artículos de la Constitución Española.",
+          "C. Normas inferiores a la Ley que emiten las Administraciones públicas.",
+          "D. El conjunto de resoluciones y sentencias que interpone el Tribunal Supremo de manera reiterada ante cuestiones de dudosa resolución."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 6: Cuál de los siguientes libros no existen en el ámbito comercial:",
+        opciones: [
+          "A. Libro de actas.",
+          "B. Libro diario.",
+          "C. Libro de facturas rectificativas.",
+          "D. Libro de acciones nominativas."
+        ],
+        correcta: 2
+      },
+      {
+        texto: "Pregunta 7: Dentro de las instituciones comunitarias de la Unión Europea se encuentran:",
+        opciones: [
+          "A. El Parlamento Europeo, el Consejo Europeo, el tribunal de Justicia de la Unión Europea, la Comisión Europea y el Senado europeo",
+          "B. El Senado Europeo, La Comisión Europea y los Ayuntamientos Europeos.",
+          "C. La Comisión Europea y el Banco Central Europeo, los ayuntamineto europeos y el Consejo de Europa",
+          "D. El Parlamento Europeo, el Consejo Europeo, el tribunal de Justicia de la Unión Europea, la Comisión Europea y el Banco Central Europeo.."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 8: Dentro de los distintos elementos de los contratos, y para que estos se puedan considerar válidos, nos encontramos con que tiene que cumplir con unos requisitos que son:",
+        opciones: [
+          "A. Consentimiento y objeto del contrato",
+          "B. Objeto del contrato y causa de la obligación",
+          "C. Consentimiento, objeto del contrato y forma de contraprestación",
+          "D. Consentimiento, objeto del contrato y causa de la obligación"
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 9: Dependiendo de la posible fiscalización, los actos administrativos se pueden clasificar en:",
+        opciones: [
+          "A. Generales y concretos",
+          "B. Impugnables e Inimpugnables",
+          "C. Reglados y Discrecionales",
+          "D. Simples y Complejos"
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 10: El calendario laboral:",
+        opciones: [
+          "A. Tan sólo indicará los días festivos.",
+          "B. Lo marcan los representantes sindicales.",
+          "C. Se creará se manera semestral.",
+          "D. Debe publicarse en un lugar visible del centro de trabajo."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 11: El Código de Civil establece que las fuentes del ordenamiento jurídico, ordenadas según su jerarquía, son:",
+        opciones: [
+          "A. La ley, la costumbre, los principios generales del derecho y la Jurisprudencia.",
+          "B. La ley, los principios generales del derecho, la Jurisprudencia y la costumbre.",
+          "C. La ley y la costumbre.",
+          "D. La ley y la Jurisprudencia."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 12: El contrato de arrendamiento:",
+        opciones: [
+          "A. Es el contrato por el que se pacta el uso y disfrute de un bien o servicio por un tiempo determinado y a cambio de una contraprestación económica.",
+          "B. Es un tipo de contrato cuyo objeto serán bienes inmuebles, y consiste en la entrega de un bien para su guarda y custodia en las mejores condiciones de conservación.",
+          "C. Es el acuerdo en el que el proveedor se obliga a cubrir el riesgo que se produzca sobre el objeto asegurado y a indemnizar la cuantía correspondiente a cambio0 de recibir una prima.",
+          "D. Se trata de un contrato financiero por el que se entregan los créditos comerciales que una empresa tiene generados con sus clientes, y los pone en circulación asumiendo los riesgos que ello conlleve."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 13: El derecho civil se caracteriza por ser:",
+        opciones: [
+          "A. Privado y global.",
+          "B. Común y consuetudinario.",
+          "C. General y cambiante.",
+          "D. Privado y común."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 14: El Gobierno se encuentra compuesto por:",
+        opciones: [
+          "A. Presidente, Vicepresidente y directores.",
+          "B. Presidente, Vicepresidente o vicepresidentes (en su caso) y Ministros.",
+          "C. Presidente, Vicepresidente o vicepresidentes en su caso.",
+          "D. Presidente, Vicepresidente o vicepresidentes (en su caso) y secretarios."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 15: El Modelo 036:",
+        opciones: [
+          "A. Los cambios se notificarán de manera general en el plazo de 6 meses",
+          "B. Para cambios no se utiliza este modelo",
+          "C. Es el modelo abreviado, idóneo para los autónomos",
+          "D. Sirve para darse de alta en los regímenes de IVA correspondientes y en el IAE."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 16: El plazo de conservación y custodia de la documentación es:",
+        opciones: [
+          "A. Para los documentos de seguridad Social, Laboral, y Fiscalidad 4 años y para Mercantil 6.",
+          "B. Para los documentos de seguridad Social, Laboral, y Fiscalidad 6 años y para Mercantil 4.",
+          "C. Para los documentos de seguridad Social, y Laboral, 6 años y para Mercantil y Fiscalidad 4.",
+          "D. Para los documentos de seguridad Social, y Laboral, 4 años y para Mercantil y Fiscalidad 6."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 17: El proveedor y el cliente componen los elementos _________________ de un contrato. Completa la frase.",
+        opciones: [
+          "A. Reales",
+          "B. Materiales",
+          "C. Personales",
+          "D. Formales"
+        ],
+        correcta: 2
+      },
+      {
+        texto: "Pregunta 18: El recurso que podrá interponerse ante el órgano que dictó el acto que se impugna o ante el competente para resolverlo es el:",
+        opciones: [
+          "A. Recurso de Alzada",
+          "B. Recurso Potestativo de Reposición.",
+          "C. Recurso Extraordinario de Revisión.",
+          "D. Recurso potestaivo extraordinario"
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 19: El tratamiento de los datos personales de un menor de edad únicamente podrá fundarse en su consentimiento:",
+        opciones: [
+          "A. Cuando sea mayor de 12 años.",
+          "B. Cuando sea mayor de 14 años.",
+          "C. Cuando sea mayor de 16 años.",
+          "D. Cuando sea mayor de 17 años."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 20: Elige la respuesta INCORRECTA:",
+        opciones: [
+          "A. Las actas son documentos de constancia que acreditan hechos, circunstancias, juicios o acuerdos.",
+          "B. Los certificados son documentos de constancia que dan fe de un hecho, del contenido de un documento o de las circunstancias que constan en un archivo de registro.",
+          "C. Los certificados producidos por silencio administrativo son documentos que emite un órgano administrativo competente para dictar un acto expreso en un procedimiento administrativo y que acredita la existencia y los efectos de un acto administrativo producido por silencio administrativo.",
+          "D. Las actas con documentos que dan fe de un hecho."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 21: En el proceso de contratación privada existe un tipo de normativa:",
+        opciones: [
+          "A. Civil y mercantil",
+          "B. Civil y jurídica",
+          "C. Administrativa y civil",
+          "D. Mercantil y Admnistrativa"
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 22: La administración local se divide en:",
+        opciones: [
+          "A. Municipios y localidades",
+          "B. Comunidades y provincias.",
+          "C. Haciendas Locales y ayuntamientos.",
+          "D. Provincias, municipios y haciendas locales"
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 23: La devolución de aquellas cosas que, en su momento, fueron objeto del contrato, así como sus frutos y el precio más intereses, de manera que sólo se podría llevar a cabo en el caso de quien quiera solicitarla se encuentre en disposición de devolver aquello a lo que se encuentre obligado, es:",
+        opciones: [
+          "A. Devolución",
+          "B. Rescisión",
+          "C. Anulación",
+          "D. Retrocesión"
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 24: La Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales no garantiza:",
+        opciones: [
+          "A. El derecho a la educación digital",
+          "B. El derecho al posicionamiento web",
+          "C. El derecho a la intimidad frente al uso de dispositivos de videovigilancia y de grabación de sonidos en el lugar de trabajo",
+          "D. El derecho a la desconexión digital en el ámbito laboral"
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 25: La normativa que regula cuestiones como el derecho de la competencia, derecho de la Propiedad intelectual y el derecho bancario y financiero es:",
+        opciones: [
+          "A. La Constitución Española",
+          "B. La Normativa Mercantil",
+          "C. La Normativa Civil",
+          "D. El derecho Penal."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 26: La parte del ordenamiento jurídico que regula las relaciones oficiales del Estado con los ciudadanos se denomina:",
+        opciones: [
+          "A. Derecho privado.",
+          "B. Derecho público.",
+          "C. Derecho laboral.",
+          "D. Derecho institucional."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 27: La realización de emisiones, vertidos, o extracciones que puedan causar daños sustanciales a la calidad del aire, del suelo, de las aguas, animales o plantas,",
+        opciones: [
+          "A. Está castigado dentro del código penal con multas de hasta 10.000€",
+          "B. Está castigado dentro del código penal con penas de prisión de seis meses a dos años, multa de diez a catorce meses e inhabilitación especial para profesión u oficio por tiempo de uno a dos años.",
+          "C. No está contemplada dentro del código penal.",
+          "D. Está penado con el cierre del negocio e inhabilitación de la profesión"
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 28: Las alegaciones son documentos de:",
+        opciones: [
+          "A. Iniciación",
+          "B. Instrucción",
+          "C. Terminación",
+          "D. Tramitación."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 29: Las facturas electrónicas:",
+        opciones: [
+          "A. Podrán firmarse con cualquier certificado",
+          "B. Pueden firmarse con el sello electrónico avanzado aunque no esté basado en un certificado reconocido.",
+          "C. Pueden firmarse en papel y subir el documento escaneado en pdf.",
+          "D. Deben estar firmadas con firma electrónica avanzada basada en un certificado reconocido."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 30: Las fases del procedimiento administrativo son:",
+        opciones: [
+          "A. Inicio, Ordenación, Instrucción y Finalización.",
+          "B. Inicio, Conciliación, Mediación y Finalización.",
+          "C. Inicio, Instrucción, Conciliación y Finalización.",
+          "D. Inicio, Ordenación, Conciliación y Finalización."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 31: Las solicitudes, escritos y comunicaciones que los ciudadanos dirijan a los órganos de las Administraciones Públicas podrán presentarse:",
+        opciones: [
+          "A. En los registros de los órganos administrativos a que se dirijan.",
+          "B. En registros de cualquier órgano administrativo, que pertenezca a la Administración General del Estado, a la de cualquier Administración de las Comunidades Autónomas, a la de cualquier Administración de las Diputaciones Provinciales, Cabildos y Consejos Insulares, a los Ayuntamientos de los Municipios.",
+          "C. En las oficinas de correos y en las representaciones diplomáticas u oficinas consulares de España en el extranjero.",
+          "D. Todas las respuestas son correctas."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 32: Los actos administrativos se componen de:",
+        opciones: [
+          "A. Sujeto, objeto, voluntad, competencia, forma, mérito y motivo.",
+          "B. Sujeto, objeto, voluntad y contratante.",
+          "C. Mérito, motivo, contratante y forma.",
+          "D. Sujeto, objeto, motivo, contratante y forma"
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 33: No se entiende como propiedad industrial:",
+        opciones: [
+          "A. Los diseños industriales",
+          "B. Las marcas y nombres comerciales",
+          "C. Las patentes y modelos de utilidad",
+          "D. Las creaciones del espíritu en las que queda plasmada la personalidad del autor, como novelas, películas, obras de arte, etc."
+        ],
+        correcta: 3
+      },
+      {
+        texto: "Pregunta 34: Quien tiene responsabilidad y competencia dentro de la esfera específica de su actuación. Es decir, que sería el jefe de cada uno de los distintos departamentos en los que se encuentra dividido el Gobierno de un Estado es:",
+        opciones: [
+          "A. Presidente",
+          "B. Vicepresidente o vicepresidentes",
+          "C. Ministros",
+          "D. Secretarios de Estado"
+        ],
+        correcta: 2
+      },
+      {
+        texto: "Pregunta 35: Se considera que una empresa es pequeña cuando:",
+        opciones: [
+          "A. Tiene menos de 25 trabajadores",
+          "B. Tiene menos de 50 trabajadores",
+          "C. Tiene más de 50 trabajadores y menos de 250 trabajadores",
+          "D. Tiene menos de 250 trabajadores"
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 36: Según el tipo de declaración que contienen, los documentos administrativos se clasifican en:",
+        opciones: [
+          "A. De decisión, transmisión, constancia o juicio.",
+          "B. De Iniciación, de Instrucción o de Terminación",
+          "C. De vía Interna o Externa",
+          "D. De autenticidad, conservación o integridad."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 37: Sociedad constituida por personas que se asocian, en régimen de libre adhesión y baja voluntaria, para realizar actividades empresariales, encaminadas a satisfacer sus necesidades y aspiraciones económicas y sociales, con estructura y funcionamiento democrático:",
+        opciones: [
+          "A. Sociedad cooperativa.",
+          "B. Sociedad limitada.",
+          "C. Sociedad anónima.",
+          "D. Sociedad civil."
+        ],
+        correcta: 0
+      },
+      {
+        texto: "Pregunta 38: Toda notificación de acto administrativo deberá ser cursada dentro del plazo de",
+        opciones: [
+          "A. Cinco días a partir de la fecha en que el acto haya sido dictado",
+          "B. Diez días a partir de la fecha en que el acto haya sido dictado",
+          "C. Quince días a partir de la fecha en que el acto haya sido dictado",
+          "D. Veinte días a partir de la fecha en que el acto haya sido dictado."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Pregunta 39: Una Sociedad Anónima es un tipo de:",
+        opciones: [
+          "A. Empresario individual",
+          "B. Sociedad cooperativa",
+          "C. Sociedad mercantil",
+          "D. Comunidad de bienes"
+        ],
+        correcta: 2
+      },
+      {
+        texto: "Pregunta 40: Una Sociedad cooperativa:",
+        opciones: [
+          "A. Tiene un capital mínimo de 1€ dividido en participaciones",
+          "B. Debe tener como mínimo 1 socio",
+          "C. Tiene un número mínimo de socios de 3 (primer grado) o 2 (segundo grado)",
+          "D. Tiene un capital mínimo de 60.000€ dividido en acciones."
+        ],
+        correcta: 2
+      }
     ];
 
-    const seleccion = Array(preguntas.length).fill(null);
+    function renderizarPreguntas() {
+      const contenedor = document.getElementById("contenedor-preguntas");
+      contenedor.innerHTML = "";
 
-    function renderizar() {
-      const cont = document.getElementById("contenedor");
-      cont.innerHTML = "";
-      for (let idx = 0; idx < preguntas.length; idx++) {
-        const p = preguntas[idx];
+      preguntas.forEach((p, idx) => {
         const div = document.createElement("div");
         div.className = "pregunta";
+        div.dataset.index = idx;
 
-        const enun = document.createElement("div");
-        enun.className = "enunciado";
-        enun.textContent = "Pregunta " + p.n + ": " + p.q;
-        div.appendChild(enun);
+        let html = `<div class="enunciado">${p.texto}</div>`;
+        p.opciones.forEach((op, opIdx) => {
+          const idRadio = `p${idx}_op${opIdx}`;
+          html += `
+            <label class="opcion" id="lbl_${idx}_${opIdx}" for="${idRadio}">
+              <input type="radio" id="${idRadio}" name="pregunta_${idx}" value="${opIdx}" onchange="corregirPregunta(${idx})" />
+              <span>${op}</span>
+            </label>
+          `;
+        });
 
-        for (let oIdx = 0; oIdx < p.ops.length; oIdx++) {
-          const label = document.createElement("label");
-          label.className = "opcion";
-
-          const input = document.createElement("input");
-          input.type = "radio";
-          input.name = "p" + idx;
-          input.value = String(oIdx);
-          input.addEventListener("change", (function(i, o) {
-            return function() { responder(i, o); };
-          })(idx, oIdx));
-
-          label.appendChild(input);
-          label.appendChild(document.createTextNode(" " + p.ops[oIdx]));
-          div.appendChild(label);
-        }
-
-        const fb = document.createElement("div");
-        fb.id = "fb-" + idx;
-        fb.className = "feedback";
-        div.appendChild(fb);
-
-        cont.appendChild(div);
-      }
-      actualizarMarcador();
+        div.innerHTML = html;
+        contenedor.appendChild(div);
+      });
     }
 
-    function responder(idx, oIdx) {
-      seleccion[idx] = oIdx;
+    function corregirPregunta(idx) {
       const p = preguntas[idx];
-      const fb = document.getElementById("fb-" + idx);
-      if (oIdx === p.ok) {
-        fb.className = "feedback ok";
-        fb.textContent = "Correcto. Respuesta correcta: " + p.ops[p.ok];
-      } else {
-        fb.className = "feedback ko";
-        fb.textContent = "Incorrecto. La respuesta correcta es: " + p.ops[p.ok];
+      p.opciones.forEach((_, opIdx) => {
+        const lbl = document.getElementById(`lbl_${idx}_${opIdx}`);
+        if (lbl) lbl.classList.remove("correcta", "incorrecta");
+      });
+
+      const marcada = document.querySelector(`input[name="pregunta_${idx}"]:checked`);
+      if (marcada) {
+        const elegida = parseInt(marcada.value, 10);
+        const lblCorrecta = document.getElementById(`lbl_${idx}_${p.correcta}`);
+        if (lblCorrecta) lblCorrecta.classList.add("correcta");
+
+        if (elegida !== p.correcta) {
+          const lblElegida = document.getElementById(`lbl_${idx}_${elegida}`);
+          if (lblElegida) lblElegida.classList.add("incorrecta");
+        }
       }
-      actualizarMarcador();
+
+      actualizarVistaPrevia();
     }
 
-    function calcularPuntos() {
-      const partes = document.getElementById("escala").value.split(",");
-      const valOk = Number(partes[0]);
-      const valKo = Number(partes[1]);
-      let aciertos = 0, fallos = 0, blancos = 0, puntos = 0;
-      for (let i = 0; i < seleccion.length; i++) {
-        const sel = seleccion[i];
-        if (sel === null) {
-          blancos++;
-        } else if (sel === preguntas[i].ok) {
+    function obtenerConteos() {
+      let respondidas = 0;
+      let aciertos = 0;
+      let fallos = 0;
+
+      preguntas.forEach((p, idx) => {
+        const marcada = document.querySelector(`input[name="pregunta_${idx}"]:checked`);
+        if (!marcada) return;
+
+        respondidas++;
+        const elegida = parseInt(marcada.value, 10);
+        if (elegida === p.correcta) {
           aciertos++;
-          puntos += valOk;
         } else {
           fallos++;
-          puntos += valKo;
         }
+      });
+
+      return { respondidas, aciertos, fallos, blancos: preguntas.length - respondidas };
+    }
+
+    function calcularPuntos({ aciertos, fallos }) {
+      const modo = document.getElementById("escala").value;
+      if (modo === "universae") {
+        return Math.max(0, aciertos * 0.25 - fallos * 0.08);
       }
-      return { aciertos: aciertos, fallos: fallos, blancos: blancos, puntos: puntos };
+      if (modo === "escala40_033") {
+        return Math.max(0, aciertos * 1 - fallos * 0.33);
+      }
+      return Math.max(0, aciertos * 1);
     }
 
-    function actualizarMarcador() {
-      const r = calcularPuntos();
-      const resp = preguntas.length - r.blancos;
-      document.getElementById("marcadorVivo").textContent =
-        "Respondidas: " + resp + "/" + preguntas.length + " | Aciertos: " + r.aciertos + " | Fallos: " + r.fallos + " | Puntos: " + r.puntos.toFixed(2);
+    function actualizarVistaPrevia() {
+      const conteos = obtenerConteos();
+      const puntos = calcularPuntos(conteos).toFixed(2);
+      const modo = document.getElementById("escala").value;
+      const sufijo = modo === "universae" ? " / 10" : "";
+
+      document.getElementById("resumen").innerHTML =
+        `Respondidas: <strong>${conteos.respondidas}</strong> | ` +
+        `Aciertos: <strong>${conteos.aciertos}</strong> | ` +
+        `Fallos: <strong>${conteos.fallos}</strong> | ` +
+        `Puntos: <strong>${puntos}${sufijo}</strong>`;
+
+      document.getElementById("nota-fija").textContent = `Puntos: ${puntos}${sufijo}`;
+
+      if (document.getElementById("resultadoFinal").style.display === "block") {
+        calcularNota(false);
+      }
     }
 
-    function mostrarNotaFinal() {
-      const r = calcularPuntos();
-      const escalaVal = document.getElementById("escala").value;
-      const nota10 = escalaVal === "0.25,-0.08" ? r.puntos : (r.puntos / preguntas.length) * 10;
+    function calcularNota(hacerScroll = true) {
+      preguntas.forEach((_, idx) => corregirPregunta(idx));
+      const c = obtenerConteos();
+      const puntos = calcularPuntos(c);
+      const modo = document.getElementById("escala").value;
+      const nota10 = modo === "universae" ? puntos : (puntos / preguntas.length) * 10;
+
       const box = document.getElementById("resultadoFinal");
       box.style.display = "block";
       box.innerHTML =
-        "<h2>Resultado final</h2>" +
-        "<p><strong>Aciertos:</strong> " + r.aciertos + " | <strong>Fallos:</strong> " + r.fallos + " | <strong>En blanco:</strong> " + r.blancos + "</p>" +
-        "<p><strong>Puntuación bruta:</strong> " + r.puntos.toFixed(2) + "</p>" +
-        "<p><strong>Nota sobre 10:</strong> " + nota10.toFixed(2) + " / 10</p>";
-      box.scrollIntoView({ behavior: "smooth" });
-    }
+        `<h2 style="margin-top:0;font-size:1.15rem;">Resultado final</h2>` +
+        `<p style="margin:6px 0;"><strong>Aciertos:</strong> ${c.aciertos} | <strong>Fallos:</strong> ${c.fallos} | <strong>En blanco:</strong> ${c.blancos}</p>` +
+        `<p style="margin:6px 0;"><strong>Puntuación (${modo === "universae" ? "sobre 10" : "sobre 40"}):</strong> ${puntos.toFixed(2)}</p>` +
+        `<p style="margin:6px 0;"><strong>Equivalencia sobre 10:</strong> ${nota10.toFixed(2)} / 10</p>`;
 
-    function recalcularNota() {
-      actualizarMarcador();
-      if (document.getElementById("resultadoFinal").style.display === "block") {
-        mostrarNotaFinal();
+      if (hacerScroll) {
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
 
-    function reiniciarTest() {
-      seleccion.fill(null);
+    function repetirTest() {
+      document.querySelectorAll('input[type="radio"]').forEach((r) => {
+        r.checked = false;
+      });
+      document.querySelectorAll(".opcion").forEach((el) => {
+        el.classList.remove("correcta", "incorrecta");
+      });
       document.getElementById("resultadoFinal").style.display = "none";
-      renderizar();
+      actualizarVistaPrevia();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    renderizar();
+    renderizarPreguntas();
+    actualizarVistaPrevia();
   </script>
 </body>
 </html>
+```[cite: 1, 2]
+
+### Revisión crítica del cuestionario original que has pegado
+* **El código está listo y sin errores de sintaxis:** las 40 preguntas y su índice `correcta` se han trasladado tal como venían en tu plantilla de origen.
+* **Dos puntos jurídicos a revisar en tu temario:** en el bloque original venía marcada como correcta la **B** (`Rescisión`) en la pregunta 23 sobre devolver cosas, frutos y precio más intereses (en Derecho civil, la devolución recíproca de prestaciones por falta de validez/invalidez suele corresponder a la **nulidad/anulación**, mientras que la rescisión es un remedio subsidiario por lesión o fraude), y en la pregunta 11 venía la **A** con la *Jurisprudencia* dentro de las fuentes del ordenamiento del Código Civil (art. 1.1 CC: ley, costumbre y principios generales del derecho, complementando la jurisprudencia). Si en tu cuestionario de Universae o en tu apuntes de grado lo tienen marcado exactamente así, mantén ese valor para no fallar en su test; si vas a estudiarlo para examen oficial, contrástalo con el manual de la asignatura.
+
+Ya tienes tres asignaturas montadas con el mismo estándar (`Comunicación y atención al cliente`, `Ofimática y proceso de la información` y `Gestión de la documentación jurídica y empresarial`). ¿Tienes alguna otra asignatura más para pasar?
